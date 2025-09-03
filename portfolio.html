@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mera Maged Youssef - Frontend Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        * {
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        .english {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .skill-bar {
+            transition: width 2s ease-in-out;
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .typing-animation {
+            border-right: 2px solid #667eea;
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 50% { border-color: transparent; }
+            51%, 100% { border-color: #667eea; }
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            right: 0;
+            background: #667eea;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .project-card {
+            background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid #e2e8f0;
+        }
+        
+        .tech-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md z-50 shadow-sm">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-bold text-gray-800">Mera Maged</div>
+                <div class="hidden md:flex space-x-8 space-x-reverse">
+                    <a href="#home" class="nav-link text-gray-700 hover:text-purple-600">الرئيسية</a>
+                    <a href="#about" class="nav-link text-gray-700 hover:text-purple-600">نبذة عني</a>
+                    <a href="#skills" class="nav-link text-gray-700 hover:text-purple-600">المهارات</a>
+                    <a href="#projects" class="nav-link text-gray-700 hover:text-purple-600">المشاريع</a>
+                    <a href="#services" class="nav-link text-gray-700 hover:text-purple-600">الخدمات</a>
+                    <a href="#contact" class="nav-link text-gray-700 hover:text-purple-600">تواصل معي</a>
+                </div>
+                <button id="menuBtn" class="md:hidden text-gray-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="gradient-bg min-h-screen flex items-center justify-center text-white">
+        <div class="container mx-auto px-6 text-center">
+            <div class="fade-in">
+                <div class="w-32 h-32 mx-auto mb-8 rounded-full bg-white/20 flex items-center justify-center text-6xl">
+                    👩‍💻
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold mb-4">Mera Maged Youssef</h1>
+                <p class="text-xl md:text-2xl mb-4 typing-animation english" id="typingText">Frontend Web Developer</p>
+                <p class="text-lg mb-8 max-w-3xl mx-auto leading-relaxed">
+                    أبني واجهات تفاعلية يجذبها المستخدم • تحميل سريع وكود قابل للتطوير
+                    <br>
+                    <span class="english text-base opacity-90">Interactive UIs people love • Fast loading scalable code</span>
+                </p>
+                <div class="space-x-4 space-x-reverse">
+                    <button onclick="scrollToSection('projects')" class="bg-white text-purple-600 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition duration-300">
+                        شاهد أعمالي
+                    </button>
+                    <button onclick="scrollToSection('contact')" class="border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-purple-600 transition duration-300">
+                        تواصل معي
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">نبذة عني</h2>
+                <div class="w-20 h-1 bg-purple-600 mx-auto"></div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="fade-in">
+                    <div class="w-80 h-80 mx-auto bg-gradient-to-br from-purple-400 to-blue-500 rounded-full flex items-center justify-center text-8xl text-white">
+                        🎓
+                    </div>
+                </div>
+                <div class="fade-in">
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-6">مرحباً، أنا ميرا!</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        طالبة نظم معلومات إدارية في جامعة حلوان، أجمع بين المعرفة الأكاديمية القوية في تحليل البيانات وتطوير الويب 
+                        مع الخبرة العملية في القطاع المصرفي وخدمة العملاء.
+                    </p>
+                    <p class="text-gray-600 mb-6 leading-relaxed english">
+                        I am Mera Magid, a BIS student at Helwan University, uniquely combining strong academic knowledge 
+                        in data analysis and web development with practical experience in the banking sector and customer service.
+                    </p>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        مهاراتي القوية في التواصل والقيادة تمكنني من تقديم حلول مبتكرة وعملية تدعم أهداف الأعمال بفعالية.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="text-center p-4 bg-gray-50 rounded-lg">
+                            <div class="text-3xl font-bold text-purple-600">6+</div>
+                            <div class="text-gray-600">مشاريع مكتملة</div>
+                        </div>
+                        <div class="text-center p-4 bg-gray-50 rounded-lg">
+                            <div class="text-3xl font-bold text-purple-600">2026</div>
+                            <div class="text-gray-600">تخرج متوقع</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">التعليم والخبرة</h2>
+                <div class="w-20 h-1 bg-purple-600 mx-auto"></div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Education -->
+                <div class="fade-in">
+                    <div class="bg-white rounded-xl shadow-lg p-8 card-hover">
+                        <div class="flex items-center mb-6">
+                            <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center text-2xl mr-4">
+                                🎓
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold text-gray-800">التعليم</h3>
+                                <p class="text-purple-600">جامعة حلوان</p>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="border-r-4 border-purple-500 pr-4">
+                                <h4 class="font-semibold text-gray-800 english">Bachelor of Information Systems (BIS)</h4>
+                                <p class="text-gray-600">جامعة حلوان، مصر (متوقع 2026)</p>
+                                <p class="text-sm text-gray-500 mt-2">
+                                    التركيز على: ذكاء الأعمال، تحليل البيانات، تطوير الويب، وأنظمة تكنولوجيا المعلومات
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Experience -->
+                <div class="fade-in">
+                    <div class="bg-white rounded-xl shadow-lg p-8 card-hover">
+                        <div class="flex items-center mb-6">
+                            <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-2xl mr-4">
+                                💼
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold text-gray-800">الخبرة العملية</h3>
+                                <p class="text-blue-600">القطاع المصرفي والتسويق</p>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="border-r-4 border-blue-500 pr-4">
+                                <h4 class="font-semibold text-gray-800">متدربة صيفية - بنك CIB مصر</h4>
+                                <p class="text-gray-600">2025</p>
+                                <p class="text-sm text-gray-500 mt-1">مساعدة في خدمة العملاء وتطبيق الإجراءات المصرفية</p>
+                            </div>
+                            <div class="border-r-4 border-green-500 pr-4">
+                                <h4 class="font-semibold text-gray-800">متدربة - البنك الزراعي المصري</h4>
+                                <p class="text-gray-600">2024</p>
+                                <p class="text-sm text-gray-500 mt-1">دعم المهام المالية والتعامل مع استفسارات العملاء</p>
+                            </div>
+                            <div class="border-r-4 border-purple-500 pr-4">
+                                <h4 class="font-semibold text-gray-800">عضو تسويق - النشاط الطلابي</h4>
+                                <p class="text-gray-600">2023-2024</p>
+                                <p class="text-sm text-gray-500 mt-1">إدارة محتوى وسائل التواصل الاجتماعي والتنسيق مع فريق التصميم</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">مهاراتي التقنية</h2>
+                <div class="w-20 h-1 bg-purple-600 mx-auto"></div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="fade-in">
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-8">تقنيات الواجهة الأمامية</h3>
+                    <div class="space-y-6">
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-700 font-medium">HTML5 & CSS3</span>
+                                <span class="text-purple-600 font-semibold">95%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="skill-bar bg-gradient-to-r from-purple-500 to-blue-500 h-3 rounded-full" style="width: 0%" data-width="95%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-700 font-medium">JavaScript (ES6+)</span>
+                                <span class="text-purple-600 font-semibold">85%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="skill-bar bg-gradient-to-r from-purple-500 to-blue-500 h-3 rounded-full" style="width: 0%" data-width="85%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-700 font-medium">Bootstrap & Responsive Design</span>
+                                <span class="text-purple-600 font-semibold">90%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="skill-bar bg-gradient-to-r from-purple-500 to-blue-500 h-3 rounded-full" style="width: 0%" data-width="90%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-700 font-medium">Angular (Basics)</span>
+                                <span class="text-purple-600 font-semibold">70%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="skill-bar bg-gradient-to-r from-purple-500 to-blue-500 h-3 rounded-full" style="width: 0%" data-width="70%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="fade-in">
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-8">أدوات وتقنيات أخرى</h3>
+                    <div class="grid grid-cols-3 gap-4 mb-8">
+                        <div class="text-center p-4 bg-gray-50 rounded-lg card-hover">
+                            <div class="text-4xl mb-2">🐙</div>
+                            <div class="text-sm font-medium text-gray-700">Git & GitHub</div>
+                        </div>
+                        <div class="text-center p-4 bg-gray-50 rounded-lg card-hover">
+                            <div class="text-4xl mb-2">🗄️</div>
+                            <div class="text-sm font-medium text-gray-700">MySQL</div>
+                        </div>
+                        <div class="text-center p-4 bg-gray-50 rounded-lg card-hover">
+                            <div class="text-4xl mb-2">🎨</div>
+                            <div class="text-sm font-medium text-gray-700">UI/UX Design</div>
+                        </div>
+                        <div class="text-center p-4 bg-gray-50 rounded-lg card-hover">
+                            <div class="text-4xl mb-2">🐍</div>
+                            <div class="text-sm font-medium text-gray-700">Python</div>
+                        </div>
+                        <div class="text-center p-4 bg-gray-50 rounded-lg card-hover">
+                            <div class="text-4xl mb-2">🔗</div>
+                            <div class="text-sm font-medium text-gray-700">API Integration</div>
+                        </div>
+                        <div class="text-center p-4 bg-gray-50 rounded-lg card-hover">
+                            <div class="text-4xl mb-2">📱</div>
+                            <div class="text-sm font-medium text-gray-700">Responsive</div>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-r from-purple-100 to-blue-100 p-6 rounded-lg">
+                        <h4 class="font-semibold text-gray-800 mb-3">مهارات إضافية</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="tech-badge">Visual Studio Code</span>
+                            <span class="tech-badge">XAMPP</span>
+                            <span class="tech-badge">PHP Basics</span>
+                            <span class="tech-badge">Wireframing</span>
+                            <span class="tech-badge">Prototyping</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">مشاريعي المميزة</h2>
+                <div class="w-20 h-1 bg-purple-600 mx-auto"></div>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="fade-in card-hover project-card rounded-xl shadow-lg overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center text-6xl text-white">
+                        ☕
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-3">موقع طلب القهوة</h3>
+                        <p class="text-gray-600 mb-4">موقع متجاوب لمقهى مع صور المنتجات والأسعار وزر الطلب مع تفاعلات JavaScript ديناميكية</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-badge">HTML5</span>
+                            <span class="tech-badge">CSS3</span>
+                            <span class="tech-badge">JavaScript</span>
+                        </div>
+                        <button class="w-full bg-purple-600 text-white py-2 rounded-lg hover:bg-purple-700 transition duration-300">
+                            عرض المشروع
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="fade-in card-hover project-card rounded-xl shadow-lg overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center text-6xl text-white">
+                        🏧
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-3">نظام ATM للقروض</h3>
+                        <p class="text-gray-600 mb-4">محاكاة ATM بـ Python لمعالجة القروض مع مصادقة المستخدم وحساب القروض وتتبع السداد</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-badge">Python</span>
+                            <span class="tech-badge">Console UI</span>
+                            <span class="tech-badge">Authentication</span>
+                        </div>
+                        <button class="w-full bg-purple-600 text-white py-2 rounded-lg hover:bg-purple-700 transition duration-300">
+                            عرض المشروع
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="fade-in card-hover project-card rounded-xl shadow-lg overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-green-400 to-blue-500 flex items-center justify-center text-6xl text-white">
+                        🖼️
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-3">صفحة معرض الأعمال</h3>
+                        <p class="text-gray-600 mb-4">قسم "أعمالي" مع فلاتر (الكل، التصميم، العلامة التجارية، الصور) وشبكة صور متجاوبة</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-badge">HTML5</span>
+                            <span class="tech-badge">CSS3</span>
+                            <span class="tech-badge">Responsive</span>
+                        </div>
+                        <button class="w-full bg-purple-600 text-white py-2 rounded-lg hover:bg-purple-700 transition duration-300">
+                            عرض المشروع
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="fade-in card-hover project-card rounded-xl shadow-lg overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-purple-400 to-pink-500 flex items-center justify-center text-6xl text-white">
+                        👤
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-3">صفحة الممثل المتجاوبة</h3>
+                        <p class="text-gray-600 mb-4">صفحة ملف شخصي للممثل متجاوبة بالكامل باستخدام ملفات CSS و JS خارجية مع تصميم متوافق مع الجوال</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-badge">HTML5</span>
+                            <span class="tech-badge">CSS3</span>
+                            <span class="tech-badge">JavaScript</span>
+                        </div>
+                        <button class="w-full bg-purple-600 text-white py-2 rounded-lg hover:bg-purple-700 transition duration-300">
+                            عرض المشروع
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="fade-in card-hover project-card rounded-xl shadow-lg overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-green-400 to-teal-500 flex items-center justify-center text-6xl text-white">
+                        🌱
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-3">تصميم شعار التمويل البيئي</h3>
+                        <p class="text-gray-600 mb-4">شعار ودود بطابع بيئي يمزج الرموز البيئية مع عناصر التقدم والتمويل</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-badge">Graphic Design</span>
+                            <span class="tech-badge">Logo Design</span>
+                            <span class="tech-badge">Branding</span>
+                        </div>
+                        <button class="w-full bg-purple-600 text-white py-2 rounded-lg hover:bg-purple-700 transition duration-300">
+                            عرض المشروع
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="fade-in card-hover project-card rounded-xl shadow-lg overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-red-400 to-pink-500 flex items-center justify-center text-6xl text-white">
+                        🍝
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-3 english">Mia Italianonni Website</h3>
+                        <p class="text-gray-600 mb-4">موقع مستوحى من تصميم "Mia Italianonni" مع تخطيط حديث وميزات تفاعلية</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-badge">HTML5</span>
+                            <span class="tech-badge">CSS3</span>
+                            <span class="tech-badge">JavaScript</span>
+                        </div>
+                        <button class="w-full bg-purple-600 text-white py-2 rounded-lg hover:bg-purple-700 transition duration-300">
+                            عرض المشروع
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">خدماتي</h2>
+                <div class="w-20 h-1 bg-purple-600 mx-auto"></div>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="fade-in text-center p-8 bg-gray-50 rounded-xl card-hover">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center text-3xl mx-auto mb-6">
+                        📱
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">تصميم مواقع متجاوبة</h3>
+                    <p class="text-gray-600">إنشاء مواقع متوافقة مع الجوال وجذابة بصرياً ومركزة على المستخدم</p>
+                </div>
+                
+                <div class="fade-in text-center p-8 bg-gray-50 rounded-xl card-hover">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center text-3xl mx-auto mb-6">
+                        💻
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">تطوير الواجهة الأمامية</h3>
+                    <p class="text-gray-600">بناء واجهات مستخدم تفاعلية وديناميكية باستخدام HTML و CSS و JavaScript</p>
+                </div>
+                
+                <div class="fade-in text-center p-8 bg-gray-50 rounded-xl card-hover">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center text-3xl mx-auto mb-6">
+                        🎨
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">تنفيذ UI/UX</h3>
+                    <p class="text-gray-600">ترجمة التصاميم إلى صفحات ويب وظيفية وسهلة الاستخدام</p>
+                </div>
+                
+                <div class="fade-in text-center p-8 bg-gray-50 rounded-xl card-hover">
+                    <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center text-3xl mx-auto mb-6">
+                        ⚡
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">تحسين المواقع</h3>
+                    <p class="text-gray-600">تحسين سرعة التحميل وإمكانية الوصول والتوافق مع المتصفحات المختلفة</p>
+                </div>
+                
+                <div class="fade-in text-center p-8 bg-gray-50 rounded-xl card-hover">
+                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center text-3xl mx-auto mb-6">
+                        🚀
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">إنشاء صفحات الهبوط</h3>
+                    <p class="text-gray-600">تصميم صفحات هبوط عالية التحويل للشركات والعلامات التجارية الشخصية</p>
+                </div>
+                
+                <div class="fade-in text-center p-8 bg-gray-50 rounded-xl card-hover">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center text-3xl mx-auto mb-6">
+                        🔗
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">التكامل مع APIs</h3>
+                    <p class="text-gray-600">ربط تطبيقات الواجهة الأمامية مع APIs للحصول على البيانات والوظائف في الوقت الفعلي</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 gradient-bg text-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl font-bold mb-4">تواصل معي</h2>
+                <div class="w-20 h-1 bg-white mx-auto"></div>
+                <p class="text-xl mt-6">هل لديك مشروع في ذهنك؟ دعنا نحوله إلى واقع!</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="fade-in">
+                    <h3 class="text-2xl font-semibold mb-8">معلومات التواصل</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-center space-x-4 space-x-reverse">
+                            <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center text-xl">
+                                📧
+                            </div>
+                            <div>
+                                <div class="font-semibold">البريد الإلكتروني</div>
+                                <div class="text-white/80">meramaged644@gmail.com</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4 space-x-reverse">
+                            <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center text-xl">
+                                📱
+                            </div>
+                            <div>
+                                <div class="font-semibold">رقم الهاتف</div>
+                                <div class="text-white/80">+20 1270042526</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4 space-x-reverse">
+                            <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center text-xl">
+                                📍
+                            </div>
+                            <div>
+                                <div class="font-semibold">الموقع</div>
+                                <div class="text-white/80">القاهرة، مصر</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4 space-x-reverse">
+                            <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center text-xl">
+                                🎓
+                            </div>
+                            <div>
+                                <div class="font-semibold">الجامعة</div>
+                                <div class="text-white/80">جامعة حلوان - نظم معلومات إدارية</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-8">
+                        <h4 class="text-lg font-semibold mb-4">تابعني على</h4>
+                        <div class="flex space-x-4 space-x-reverse">
+                            <button class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition duration-300">
+                                💼
+                            </button>
+                            <button class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition duration-300">
+                                🐙
+                            </button>
+                            <button class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition duration-300">
+                                📧
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="fade-in">
+                    <form class="space-y-6" onsubmit="handleSubmit(event)">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">الاسم</label>
+                            <input type="text" required class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/60 focus:outline-none focus:border-white/40" placeholder="اسمك الكامل">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">البريد الإلكتروني</label>
+                            <input type="email" required class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/60 focus:outline-none focus:border-white/40" placeholder="email@example.com">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">الموضوع</label>
+                            <input type="text" required class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/60 focus:outline-none focus:border-white/40" placeholder="موضوع الرسالة">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">الرسالة</label>
+                            <textarea rows="4" required class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/60 focus:outline-none focus:border-white/40 resize-none" placeholder="اكتب رسالتك هنا..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-white text-purple-600 py-3 rounded-lg font-semibold hover:bg-gray-100 transition duration-300">
+                            إرسال الرسالة
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2024 Mera Maged Youssef. جميع الحقوق محفوظة.</p>
+            <p class="text-sm text-gray-400 mt-2 english">Frontend Web Developer | BIS Student at Helwan University</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Skill bars animation
+        const skillObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const skillBars = entry.target.querySelectorAll('.skill-bar');
+                    skillBars.forEach(bar => {
+                        const width = bar.getAttribute('data-width');
+                        setTimeout(() => {
+                            bar.style.width = width;
+                        }, 500);
+                    });
+                }
+            });
+        }, observerOptions);
+
+        const skillsSection = document.getElementById('skills');
+        if (skillsSection) {
+            skillObserver.observe(skillsSection);
+        }
+
+        // Typing animation
+        const typingText = document.getElementById('typingText');
+        const texts = [
+            'Frontend Web Developer',
+            'UI/UX Implementation Specialist', 
+            'Responsive Design Expert',
+            'BIS Student at Helwan University'
+        ];
+        let textIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function typeWriter() {
+            const currentText = texts[textIndex];
+            
+            if (isDeleting) {
+                typingText.textContent = currentText.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingText.textContent = currentText.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let typeSpeed = isDeleting ? 50 : 100;
+
+            if (!isDeleting && charIndex === currentText.length) {
+                typeSpeed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                textIndex = (textIndex + 1) % texts.length;
+                typeSpeed = 500;
+            }
+
+            setTimeout(typeWriter, typeSpeed);
+        }
+
+        // Start typing animation
+        setTimeout(typeWriter, 1000);
+
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.createElement('div');
+        mobileMenu.className = 'md:hidden bg-white shadow-lg absolute top-full left-0 right-0 hidden';
+        mobileMenu.innerHTML = `
+            <div class="px-6 py-4 space-y-4">
+                <a href="#home" class="block text-gray-700 hover:text-purple-600">الرئيسية</a>
+                <a href="#about" class="block text-gray-700 hover:text-purple-600">نبذة عني</a>
+                <a href="#skills" class="block text-gray-700 hover:text-purple-600">المهارات</a>
+                <a href="#projects" class="block text-gray-700 hover:text-purple-600">المشاريع</a>
+                <a href="#services" class="block text-gray-700 hover:text-purple-600">الخدمات</a>
+                <a href="#contact" class="block text-gray-700 hover:text-purple-600">تواصل معي</a>
+            </div>
+        `;
+        
+        menuBtn.parentElement.parentElement.appendChild(mobileMenu);
+        
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Form submission
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            // Get form data
+            const name = event.target.querySelector('input[type="text"]').value;
+            const email = event.target.querySelector('input[type="email"]').value;
+            const subject = event.target.querySelectorAll('input[type="text"]')[1].value;
+            const message = event.target.querySelector('textarea').value;
+            
+            // Show success message
+            alert('شكراً لك! تم إرسال رسالتك بنجاح. سأتواصل معك قريباً.');
+            
+            // Reset form
+            event.target.reset();
+        }
+
+        // Add active nav link highlighting
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('text-purple-600');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('text-purple-600');
+                }
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9794936416fb4b31',t:'MTc1Njg5NTQ2OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
